@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Nadya 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    min-height:100vh;
+    background:#1a0a35;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px 16px;overflow-x:hidden;position:relative;
+  }
+
+  /* ============================================================
+     PEMANDANGAN SUNSET PANTAI 2D
+     ============================================================ */
+  .scene{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  }
+
+  .sky{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,
+      #12072a 0%,
+      #2d1550 10%,
+      #5e2668 22%,
+      #9c3a72 36%,
+      #d4556e 50%,
+      #f27d55 62%,
+      #ffa64d 74%,
+      #ffc46b 85%,
+      #ffe4b0 100%
+    );
+  }
+
+  .stars{
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(1px 1px at 12% 8%, #fff, transparent),
+      radial-gradient(1px 1px at 28% 15%, #fff, transparent),
+      radial-gradient(1px 1px at 45% 5%, #fff, transparent),
+      radial-gradient(1px 1px at 62% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 78% 7%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 18%, #fff, transparent),
+      radial-gradient(1px 1px at 22% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 20%, #fff, transparent);
+    opacity:.55;
+  }
+
+  .sun{
+    position:absolute;bottom:34%;left:50%;
+    transform:translateX(-50%);
+    width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,
+      #fffbe8 0%, #ffe082 22%, #ffb347 46%,
+      #ff7a3d 68%, #ff4d2e 84%, transparent 100%);
+    box-shadow:
+      0 0 60px rgba(255,200,100,.95),
+      0 0 130px rgba(255,150,80,.7),
+      0 0 240px rgba(255,120,80,.45);
+    animation:sunPulse 6s ease-in-out infinite;
+  }
+  @keyframes sunPulse{
+    0%,100%{transform:translateX(-50%) scale(1)}
+    50%{transform:translateX(-50%) scale(1.05)}
+  }
+
+  .sun-reflect{
+    position:absolute;bottom:34%;left:50%;
+    transform:translateX(-50%);
+    width:70px;height:10%;
+    background:linear-gradient(180deg,
+      rgba(255,220,140,.85) 0%,
+      rgba(255,180,100,.5) 40%,
+      transparent 100%);
+    filter:blur(6px);
+    z-index:2;
+    animation:reflectPulse 4s ease-in-out infinite;
+  }
+  @keyframes reflectPulse{
+    0%,100%{opacity:.8}
+    50%{opacity:1}
+  }
+
+  .clouds{position:absolute;inset:0;overflow:hidden}
+  .cloud{
+    position:absolute;
+    background:rgba(255,190,150,.38);
+    border-radius:100px;
+    filter:blur(3px);
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    from{transform:translateX(-15vw)}
+    to{transform:translateX(115vw)}
+  }
+
+  .birds{position:absolute;inset:0;overflow:hidden}
+  .bird{
+    position:absolute;
+    width:22px;height:11px;
+    --scale:1;
+    animation:fly linear infinite;
+  }
+  .bird::before,
+  .bird::after{
+    content:'';position:absolute;
+    width:12px;height:2px;top:5px;
+    background:rgba(30,10,30,.9);
+    border-radius:2px;
+  }
+  .bird::before{
+    left:0;transform-origin:right center;
+    transform:rotate(-25deg);
+    animation:flapL .55s ease-in-out infinite;
+  }
+  .bird::after{
+    right:0;transform-origin:left center;
+    transform:rotate(25deg);
+    animation:flapR .55s ease-in-out infinite;
+  }
+  @keyframes flapL{
+    0%,100%{transform:rotate(-20deg)}
+    50%{transform:rotate(-50deg)}
+  }
+  @keyframes flapR{
+    0%,100%{transform:rotate(20deg)}
+    50%{transform:rotate(50deg)}
+  }
+  @keyframes fly{
+    from{transform:translateX(-10vw) scale(var(--scale))}
+    to{transform:translateX(115vw) scale(var(--scale))}
+  }
+
+  .ocean{
+    position:absolute;bottom:0;left:0;right:0;
+    height:34%;overflow:hidden;z-index:1;
+    background:linear-gradient(180deg,
+      #d4796b 0%,
+      #a8455f 12%,
+      #6b2e63 30%,
+      #3d1f5c 55%,
+      #1a0a35 100%);
+  }
+
+  .wave{
+    position:absolute;left:0;width:200%;
+    background-repeat:repeat-x;
+    animation:waveMove linear infinite;
+  }
+
+  .wave1{
+    height:26px;bottom:56%;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0,10 Q50,0 100,10 T200,10 V20 H0 Z' fill='rgba(255,210,160,0.45)'/></svg>");
+    background-size:200px 26px;
+    animation-duration:9s;
+  }
+  .wave2{
+    height:34px;bottom:36%;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0,10 Q50,20 100,10 T200,10 V20 H0 Z' fill='rgba(255,170,140,0.5)'/></svg>");
+    background-size:200px 34px;
+    animation-duration:6s;
+    animation-direction:reverse;
+  }
+  .wave3{
+    height:44px;bottom:18%;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0,10 Q50,0 100,10 T200,10 V20 H0 Z' fill='rgba(200,110,140,0.55)'/></svg>");
+    background-size:200px 44px;
+    animation-duration:7s;
+  }
+  .wave4{
+    height:56px;bottom:0;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M0,10 Q50,20 100,10 T200,10 V20 H0 Z' fill='rgba(70,25,60,0.7)'/></svg>");
+    background-size:200px 56px;
+    animation-duration:5s;
+    animation-direction:reverse;
+  }
+  @keyframes waveMove{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  .palm{
+    position:absolute;bottom:28%;
+    width:120px;height:140px;
+    color:#1a0a25;
+  }
+  .palm.left{left:-10px}
+  .palm.right{right:-10px;transform:scaleX(-1)}
+
+  /* ============================================================
+     CARD
+     ============================================================ */
+  .card{
+    position:relative;z-index:5;width:100%;max-width:490px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1.5px solid rgba(255,255,255,.9);
+    border-radius:28px;padding:26px 24px 24px;text-align:center;
+    box-shadow:0 24px 50px rgba(60,10,50,.4),0 2px 0 rgba(255,255,255,.7) inset;
+    animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+
+  .modes{display:flex;gap:6px;background:#ffe1ef;border-radius:999px;padding:5px;margin-bottom:16px}
+  .modes button{
+    flex:1;border:0;background:transparent;border-radius:999px;
+    padding:9px 10px;font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;
+    color:#c2185b;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .modes button.active{background:#fff;color:#a3125a;box-shadow:0 4px 10px rgba(214,51,132,.18)}
+
+  .tag{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#d63384;background:#ffe1ef;border-radius:999px;padding:6px 13px;font-weight:600;margin-bottom:12px}
+
+  h1{font-family:'Dancing Script',cursive;font-size:2.35rem;line-height:1.1;
+    color:#c2185b;margin-bottom:4px;text-shadow:0 2px 0 #fff}
+  .sub{font-size:.82rem;color:#a1426b;margin-bottom:4px;letter-spacing:.02em}
+
+  .heart{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}40%{transform:scale(1)}60%{transform:scale(1.15)}}
+
+  .divider{width:80px;height:2px;margin:14px auto 18px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,#ff8ec0,transparent)}
+
+  .msg{font-family:'Dancing Script',cursive;font-size:1.42rem;line-height:1.55;
+    color:#8e2451;min-height:160px;display:flex;align-items:center;justify-content:center;
+    transition:opacity .28s ease,transform .28s ease;padding:0 4px}
+  .msg.hide{opacity:0;transform:translateY(10px)}
+
+  .meta{display:flex;justify-content:space-between;align-items:center;
+    margin-top:4px;font-size:.72rem;color:#d63384;font-weight:600;letter-spacing:.05em}
+  .meta .dots{display:flex;gap:5px;flex-wrap:wrap;max-width:60%;justify-content:flex-end}
+  .meta .dot{width:6px;height:6px;border-radius:50%;background:#ffc4e0;transition:background .2s,transform .2s}
+  .meta .dot.on{background:#e6388e;transform:scale(1.3)}
+
+  .btns{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+  button.action{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:600;
+    border:0;border-radius:16px;padding:13px 16px;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .2s}
+  .primary{background:linear-gradient(135deg,#ff6fae,#e6388e);color:#fff;
+    box-shadow:0 10px 22px rgba(230,56,142,.4)}
+  .primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(230,56,142,.48)}
+  .primary:active{transform:translateY(0) scale(.98)}
+  .row{display:flex;gap:9px}
+  .row button{flex:1}
+  .ghost{background:rgba(255,255,255,.9);color:#c2185b;border:1.5px solid #ffb3d4;
+    box-shadow:0 6px 14px rgba(255,143,196,.22)}
+  .ghost:hover{background:#fff;transform:translateY(-2px)}
+  .hug{background:linear-gradient(135deg,#ffa8d0,#ff5fa2);color:#fff;
+    box-shadow:0 10px 22px rgba(255,95,162,.38)}
+  .hug:hover{transform:translateY(-2px)}
+
+  .final{font-family:'Dancing Script',cursive;font-size:1.6rem;line-height:1.55;color:#a31a5c}
+  .final small{display:block;font-family:'Poppins',sans-serif;font-size:.82rem;
+    color:#d63384;margin-top:16px;letter-spacing:.02em}
+
+  .burst{position:fixed;pointer-events:none;z-index:99;animation:burstUp 2.4s ease-out forwards}
+  @keyframes burstUp{
+    0%{transform:translateY(0) scale(.4) rotate(0);opacity:1}
+    100%{transform:translateY(-85vh) scale(1.5) rotate(70deg);opacity:0}
+  }
+
+  .badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    background:#fff0f7;border:1px dashed #ffb3d4;border-radius:999px;
+    padding:6px 12px;font-size:.74rem;color:#c2185b;font-weight:600}
+
+  @media(max-width:420px){
+    h1{font-size:2rem}
+    .msg{font-size:1.22rem;min-height:145px}
+    .card{padding:22px 18px 20px}
+    .sun{width:150px;height:150px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PEMANDANGAN SUNSET PANTAI 2D ============ -->
+<div class="scene">
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="clouds" id="clouds"></div>
+  <div class="sun"></div>
+  <div class="sun-reflect"></div>
+  <div class="birds" id="birds"></div>
+
+  <svg class="palm left" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 140 Q48 100 45 70 Q40 50 30 40 Q20 30 15 20 Q25 25 35 35 Q40 25 38 15 Q45 25 48 35 Q55 20 65 15 Q60 25 55 35 Q70 25 85 30 Q75 40 60 45 Q70 55 75 70 Q60 60 52 55 Q50 80 52 140 Z" fill="currentColor"/>
+    <path d="M48 140 Q47 100 44 80" stroke="currentColor" stroke-width="3" fill="none"/>
+  </svg>
+  <svg class="palm right" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 140 Q48 100 45 70 Q40 50 30 40 Q20 30 15 20 Q25 25 35 35 Q40 25 38 15 Q45 25 48 35 Q55 20 65 15 Q60 25 55 35 Q70 25 85 30 Q75 40 60 45 Q70 55 75 70 Q60 60 52 55 Q50 80 52 140 Z" fill="currentColor"/>
+    <path d="M48 140 Q47 100 44 80" stroke="currentColor" stroke-width="3" fill="none"/>
+  </svg>
+
+  <div class="ocean">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    <div class="wave wave4"></div>
+  </div>
+</div>
+
+<!-- ============ CARD ============ -->
+<main class="card" id="card">
+  <div class="modes" id="modes">
+    <button data-mode="happy" class="active">💗 Bikin Salting</button>
+    <button data-mode="sorry">🥺 Minta Maaf</button>
+  </div>
+
+  <span class="tag" id="tag">Khusus buat Nadya 💌</span>
+  <h1 id="title">Hai Nadya Cantik <span class="heart">💗</span></h1>
+  <p class="sub" id="sub">Nadya Aurelia Kasih Berlian — baca pelan-pelan ya, jangan salting dulu 🤭</p>
+  <div class="divider"></div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="meta">
+    <span id="counter">1 / 10</span>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="btns" id="btns">
+    <button class="action primary" id="btnNext">Lanjut, sayang 💕</button>
+    <div class="row">
+      <button class="action hug" id="btnHug">Peluk virtual 🫂</button>
+      <button class="action ghost" id="btnFinal">Pesan terakhir 💖</button>
+    </div>
+  </div>
+
+  <div class="badge" id="badge">💗 Salting meter: 0</div>
+</main>
+
+<script>
+  /* ============================================================
+     BURUNG TERBANG
+     ============================================================ */
+  (function(){
+    const birds = document.getElementById('birds');
+    for(let i=0;i<6;i++){
+      const b = document.createElement('div');
+      b.className = 'bird';
+      b.style.top = (6 + Math.random()*32) + '%';
+      b.style.setProperty('--scale', (0.6 + Math.random()*0.7).toFixed(2));
+      b.style.animationDuration = (14 + Math.random()*12) + 's';
+      b.style.animationDelay = (-Math.random()*22) + 's';
+      birds.appendChild(b);
+    }
+  })();
+
+  /* ============================================================
+     AWAN MELAYANG
+     ============================================================ */
+  (function(){
+    const clouds = document.getElementById('clouds');
+    for(let i=0;i<5;i++){
+      const c = document.createElement('div');
+      c.className = 'cloud';
+      c.style.top = (4 + Math.random()*22) + '%';
+      const w = 70 + Math.random()*100;
+      c.style.width = w + 'px';
+      c.style.height = (18 + Math.random()*14) + 'px';
+      c.style.opacity = (0.2 + Math.random()*0.3).toFixed(2);
+      c.style.animationDuration = (30 + Math.random()*25) + 's';
+      c.style.animationDelay = (-Math.random()*40) + 's';
+      clouds.appendChild(c);
+    }
+  })();
+
+  /* ============================================================
+     DATA PESAN
+     ============================================================ */
+  const MODES = {
+    happy: {
+      tag: 'Khusus buat Nadya 💌',
+      title: 'Hai Nadya Cantik <span class="heart">💗</span>',
+      sub: 'Nadya Aurelia Kasih Berlian — baca pelan-pelan ya, jangan salting dulu 🤭',
+      nextLabel: 'Lanjut, sayang 💕',
+      hugLabel: 'Peluk virtual 🫂',
+      finalLabel: 'Pesan terakhir 💖',
+      badge: '💗 Salting meter: ',
+      messages: [
+        'Kamu tau nggak sih… tiap kamu ketawa, aku suka lupa apa yang tadi lagi aku omongin. Beneran. 😳',
+        'Aku tuh bukan orang yang gampang kagum. Tapi sama kamu? Nggak pernah berhasil nggak kagum. 🥺',
+        'Kalau senyum kamu bisa dijual, aku udah bangkrut dari kemarin-kemarin. 💸💗',
+        'Kamu itu definisi dari "yang dicari malah ketemu nggak sengaja". Tapi aku nggak complain kok. 😌',
+        'Kamu nggak harus ngapa-ngapain buat bikin aku senyum. Cukup ada aja, udah cukup. 🌷',
+        'Aku udah nyoba cari kelemahan kamu… tapi tiap ketemu, malah jadi alasan aku makin sayang. 🤭',
+        'Kamu tau nggak, kamu tuh kayak lagu favorit — nggak pernah bosenin, malah makin cinta tiap denger. 🎶',
+        'Aku nggak butuh alasan buat sayang sama kamu. Tapi kalau disuruh nyebutin, bisa semalaman. 😅',
+        'Kamu itu satu-satunya orang yang bikin aku deg-degan cuma gara-gara liat notif chat masuk. 💓',
+        'Serius deh… aku tuh nggak se-romantis ini. Kamu aja yang bikin mendadak puitis. 🙈',
+        'Tiap kamu bilang "iya", dalem hati aku ikut bilang "iya juga" buat semua yang kamu mau. 🙃',
+        'Kamu tuh kayak kopi pagi — bikin mata melek, tapi juga bikin jantung dag-dig-dug. ☕💓',
+        'Kalau rasa sayang ada timbangannya, aku takut timbangannya jebol duluan. ⚖️💗',
+        'Kamu pernah nggak sih, ngerasa jadi orang paling beruntung cuma karena ada satu nama di kontak? Aku pernah. Itu kamu. 📱💕',
+        'Aku udah nyiapin banyak alasan buat nggak suka sama kamu. Tapi semuanya gagal di tengah jalan. 🥲',
+        'Kamu itu bukan cuma cantik. Kamu itu bikin orang pengen jadi lebih baik. Termasuk aku. 🌙',
+        'Kalau boleh minta satu hal ke semesta, aku minta waktu berhenti tiap kamu senyum. ⏳💗',
+        'Kamu tau nggak, aku kadang senyum sendiri kalau inget kamu. Orang rumah sampe curiga. 😂',
+        'Ada orang yang bikin hati adem. Kamu bukan cuma adem, kamu bikin hati aku musim semi. 🌸',
+        'Aku nggak pernah percaya cinta pandangan pertama. Sampai aku liat kamu, dan aku langsung percaya. ✨',
+        'Kalau kamu bintang, aku nggak mau jadi langitnya. Aku mau jadi orang yang selalu ngeliatin kamu. ⭐',
+        'Nadya, kamu itu alasan aku percaya kalau hal-hal baik itu beneran ada. 💐'
+      ],
+      hugMsg: '🫂 *pelukan virtual terkirim* — hangat ya, Nadya? Aku peluk dari sini. 💗',
+      final: `<span class="tag">Baca yang ini pelan-pelan ya, Nadya</span>
+        <h1>Nadya Itu <span class="heart">💕</span></h1>
+        <div class="divider"></div>
+        <div class="final">
+          Aku nggak minta kamu sempurna.<br>
+          Aku cuma pengen kamu tau —<br>
+          di antara semua hal baik di dunia ini,<br>
+          kamu salah satu yang paling aku syukuri. 🥹💗
+          <small>Terima kasih sudah ada, Nadya Aurelia Kasih Berlian. Jangan ke mana-mana ya 🤍</small>
+        </div>
+        <div class="badge">💗 Salting meter: MAX</div>`
+    },
+    sorry: {
+      tag: 'Sebuah pesan kecil untuk Nadya',
+      title: 'Nadya, Maafin Aku Ya <span class="heart">💗</span>',
+      sub: 'Aku beneran nggak mau bikin kamu sedih lagi 🥺',
+      nextLabel: 'Lanjut baca 💌',
+      hugLabel: 'Maafin Fattah ya Nadya 🤍',
+      finalLabel: 'Pesan terakhir 💖',
+      badge: '🥺 Maaf meter: ',
+      messages: [
+        'Aku beneran minta maaf… bukan karena takut kehilangan kamu, tapi karena aku nggak mau bikin kamu sedih lagi. 🥺',
+        'Kalau ngambeknya bisa dituker sama senyum kamu, aku rela ngambek seminggu penuh. Tapi beneran ya, aku minta maaf. 🌸',
+        'Kamu tau nggak? Senyum kamu itu obat paling manjur buat hari-hari aku. Jadi jangan disimpan lama-lama ya… 💗',
+        'Aku salah, aku ngaku. Nggak usah dipaksa ngaku — aku udah ngaku dari tadi kok. Maafin ya? 🙏',
+        'Setiap detik kamu diem aja, dunia aku kerasa mendung. Balikin matahari aku ya… maaf. ☀️',
+        'Kalau ada tombol undo di hidup ini, tombol itu udah aku pencet dari kemarin sore. 💐',
+        'Aku nggak butuh kamu sempurna. Aku cuma butuh kamu tetap di sini. Maaf ya udah bikin kesel. 🥹',
+        'Kamu itu satu-satunya orang yang aku pengen bikin senyum tiap hari. Jangan bikin aku gagal ya… 💖',
+        'Aku bukan minta kamu lupa. Aku cuma minta satu hal: kesempatan buat bikin kamu ketawa lagi. 🥺',
+        'Kalau maaf itu bisa dituker jadi pelukan, aku udah nyiapin seribu pelukan dari tadi pagi. 🫂',
+        'Aku sadar, aku bukan yang paling sempurna. Tapi aku janji, aku bakal jadi yang paling nyoba. 💪💗',
+        'Nadya, kalau kamu masih marah, itu wajar. Aku cuma pengen kamu tau — aku beneran nyesel. 🥲',
+        'Diam kamu tuh lebih nyakitin dari kata-kata paling kasar yang pernah aku denger. Balik ya? 🥺',
+        'Aku udah nyusun kata maaf dari semalem. Tapi pas ketemu kamu, semua jadi hilang. Jadi ya… maaf. 🙈',
+        'Kamu itu nggak boleh sedih kelamaan, nanti aku ikut sedih. Ayo baikan ya, sayang. 🌷'
+      ],
+      hugMsg: '🫂 *peluk minta maaf terkirim* — Fattah beneran minta maaf ya, Nadya. 💗',
+      final: `<span class="tag">Terima kasih, Nadya</span>
+        <h1>Yeay! <span class="heart">💕</span></h1>
+        <div class="divider"></div>
+        <div class="final">
+          Makasih ya, Nadya, udah mau maafin Fattah. 🥹<br>
+          Aku janji bakal lebih baik,<br>
+          bukan cuma hari ini — tapi seterusnya.
+          <small>Peluk virtual buat Nadya Aurelia Kasih Berlian 🫂💗</small>
+        </div>
+        <div class="badge">🥺 Maaf meter: MAX</div>`
+    }
+  };
+
+  /* ============================================================
+     ELEMEN
+     ============================================================ */
+  const msgEl = document.getElementById('msg');
+  const counterEl = document.getElementById('counter');
+  const dotsEl = document.getElementById('dots');
+  const badgeEl = document.getElementById('badge');
+  const tagEl = document.getElementById('tag');
+  const titleEl = document.getElementById('title');
+  const subEl = document.getElementById('sub');
+  const btnNext = document.getElementById('btnNext');
+  const btnHug = document.getElementById('btnHug');
+  const btnFinal = document.getElementById('btnFinal');
+
+  let mode = 'happy';
+  let idx = 0;
+  let salting = 0;
+
+  /* ============================================================
+     FUNGSI TAMPILAN
+     ============================================================ */
+  function buildDots(n){
+    dotsEl.innerHTML = '';
+    for(let i=0;i<n;i++){
+      const d = document.createElement('span');
+      d.className = 'dot' + (i===0?' on':'');
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function applyMode(m){
+    mode = m; idx = 0; salting = 0;
+    const data = MODES[m];
+
+    document.querySelectorAll('#modes button').forEach(b =>
+      b.classList.toggle('active', b.dataset.mode === m));
+
+    tagEl.textContent = data.tag;
+    titleEl.innerHTML = data.title;
+    subEl.textContent = data.sub;
+    btnNext.textContent = data.nextLabel;
+    btnHug.textContent = data.hugLabel;
+    btnFinal.textContent = data.finalLabel;
+    badgeEl.textContent = data.badge + '0';
+
+    buildDots(data.messages.length);
+    show(0);
+  }
+
+  function show(i){
+    const data = MODES[mode];
+    msgEl.classList.add('hide');
+    setTimeout(()=>{
+      msgEl.textContent = data.messages[i];
+      counterEl.textContent = (i+1) + ' / ' + data.messages.length;
+      [...dotsEl.children].forEach((d,k)=> d.classList.toggle('on', k===i));
+      msgEl.classList.remove('hide');
+    }, 240);
+  }
+
+  function updateBadge(){
+    badgeEl.textContent = MODES[mode].badge + salting;
+  }
+
+  function littleBurst(){
+    const emo = ['💖','💕','🌸','💗','✨','💞','🌷'];
+    for(let i=0;i<18;i++){
+      const h = document.createElement('span');
+      h.className = 'burst';
+      h.textContent = emo[Math.floor(Math.random()*emo.length)];
+      h.style.left = (Math.random()*100) + 'vw';
+      h.style.top = (55 + Math.random()*35) + 'vh';
+      h.style.fontSize = (13 + Math.random()*20) + 'px';
+      h.style.animationDelay = (Math.random()*.35) + 's';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 3000);
+    }
+  }
+
+  function bigBurst(){
+    const emo = ['💖','💕','🌸','💗','✨','💞','🌷','💐'];
+    for(let i=0;i<48;i++){
+      const h = document.createElement('span');
+      h.className = 'burst';
+      h.textContent = emo[Math.floor(Math.random()*emo.length)];
+      h.style.left = (Math.random()*100) + 'vw';
+      h.style.top = (55 + Math.random()*35) + 'vh';
+      h.style.fontSize = (14 + Math.random()*28) + 'px';
+      h.style.animationDelay = (Math.random()*.5) + 's';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 3200);
+    }
+  }
+
+  /* ============================================================
+     EVENT
+     ============================================================ */
+  document.getElementById('modes').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-mode]');
+    if(!btn) return;
+    applyMode(btn.dataset.mode);
+  });
+
+  btnNext.addEventListener('click', ()=>{
+    const data = MODES[mode];
+    idx = (idx + 1) % data.messages.length;
+    salting++;
+    updateBadge();
+    if(salting % 3 === 0) littleBurst();
+    show(idx);
+  });
+
+  btnHug.addEventListener('click', ()=>{
+    salting += 2;
+    updateBadge();
+    littleBurst();
+    msgEl.classList.add('hide');
+    setTimeout(()=>{
+      msgEl.textContent = MODES[mode].hugMsg;
+      msgEl.classList.remove('hide');
+      setTimeout(()=>{ show(idx); }, 1800);
+    }, 240);
+  });
+
+  btnFinal.addEventListener('click', ()=>{
+    bigBurst();
+    const finalHTML = MODES[mode].final;
+    document.getElementById('card').innerHTML = `
+      <div class="modes" id="modes2" style="margin-bottom:14px">
+        <button data-mode="happy" class="${mode==='happy'?'active':''}">💗 Bikin Salting</button>
+        <button data-mode="sorry" class="${mode==='sorry'?'active':''}">🥺 Minta Maaf</button>
+      </div>
+      ${finalHTML}`;
+    setTimeout(bigBurst, 500);
+    setTimeout(bigBurst, 1000);
+    setTimeout(bigBurst, 1600);
+
+    document.getElementById('modes2').addEventListener('click', (e)=>{
+      const btn = e.target.closest('button[data-mode]');
+      if(!btn) return;
+      location.reload();
+    });
+  });
+
+  applyMode('happy');
+</script>
+</body>
+</html>
